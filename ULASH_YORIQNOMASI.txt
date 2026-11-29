@@ -1,0 +1,49 @@
+IBRAT BOT — qo'shimcha modullar
+
+FAYLLAR
+- extra_games.py: inglizcha so'z yasash, so'z topish, tarjima moslashtirish,
+  xotira o'yini, ingliz tili testi va son topish.
+- extra_admin.py: admin statistikasi, foydalanuvchilar ro'yxati,
+  so'z/savol qo'shish va xabar tarqatish.
+
+MUHIM
+Bu fayllar o'z-o'zidan botga ulanmaydi. bot.py ichiga quyidagi dispatcher
+chaqiruvlarini qo'shish kerak. bot.py ko'rilmagani sababli aniq qator
+raqamlarini yoki avtomatik integratsiyani kafolatlab bo'lmaydi.
+
+1) bot.py importlariga:
+    import extra_games
+    import extra_admin
+
+2) /admin buyrug'i ishlanadigan joyga:
+    if message.text == '/admin':
+        extra_admin.show_admin(message.chat.id, message.from_user.id)
+        return
+
+3) Callback query handler ichida, eski callbacklar bilan ishlashdan oldin:
+    if extra_admin.handle_callback(call):
+        return
+    if extra_games.handle_callback(call):
+        return
+
+4) Oddiy matn xabarlarini ishlaydigan handler ichida, umumiy javob
+   yoki boshqa state handlerlardan OLDIN:
+    if extra_admin.handle_text(message):
+        return
+    if extra_games.handle_text(message):
+        return
+
+5) O'yin menyusini ochish uchun kerakli joyda:
+    extra_games.show_games(message.chat.id)
+
+ADMIN ID
+Render -> Environment ichida ADMIN_IDS nomli o'zgaruvchi yarating.
+Qiymatiga o'zingizning Telegram raqamingiz emas, Telegram numeric user ID'ingizni
+kiriting. Bir nechta admin bo'lsa vergul bilan ajrating: 111111111,222222222.
+core.py dagi namuna 123456789 ni haqiqiy ID'ingizga almashtiring yoki Render
+Environment orqali bering.
+
+QO'SHIMCHA
+- Mavjud requirements.txt faylini almashtirmang.
+- Bu modullar core.py dagi mavjud jadval nomlariga mos yozilgan.
+- Avval Render'da test qiling. Backup oling.
